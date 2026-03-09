@@ -1,0 +1,188 @@
+#help-box {
+	position: fixed;
+	top: 80px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 400px;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+	padding: 24px;
+	z-index: 30;
+	font-size: 1.1em;
+	color: #222;
+	display: none;
+}
+#mini-toolbar button {
+	margin: 8px 0;
+	width: 40px;
+	height: 40px;
+	border: none;
+	background: #4caf50;
+	color: #fff;
+	border-radius: 50%;
+	cursor: pointer;
+	font-size: 18px;
+}
+#site-title {
+	flex: 0 1 400px;
+	text-align: center;
+	color: #222;
+	font-size: 2em;
+	font-family: 'Arial', sans-serif;
+	margin: 0 20px;
+}
+#user-info {
+	font-weight: bold;
+	margin: 0 30px;
+	color: #333;
+	font-size: medium;
+}
+#top-toolbar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 60px;
+	background: #f5f5f5;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 10;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+#site-title {
+	flex: 1;
+	text-align: center;
+	color: #222;
+	font-size: 2em;
+	font-family: 'Arial', sans-serif;
+}
+#account-buttons {
+	display: flex;
+	align-items: center;
+	margin-left: auto;
+}
+#top-toolbar button {
+	margin: 0 10px;
+	padding: 8px 16px;
+	border: none;
+	background: #4caf50;
+	color: #fff;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 16px;
+}
+#side-toolbar {
+	position: fixed;
+	top: 60px;
+	left: 0;
+	width: 60px;
+	height: calc(100vh - 60px);
+	background: #e0e0e0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	z-index: 10;
+	box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+}
+#side-toolbar button {
+	width: 40px;
+	height: 40px;
+	border: none;
+	background: #2196f3;
+	color: #fff;
+	border-radius: 50%;
+	cursor: pointer;
+	font-size: 18px;
+	margin-top: 12px;
+}
+
+#zoom-toolbar,
+#mini-toolbar,
+#filter-toolbar {
+	position: absolute;
+	left: 60px;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+	padding: 10px;
+	z-index: 20;
+}
+#map {
+	position: absolute;
+	top: 60px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: calc(100vh - 60px);
+	width: 100vw;
+	margin: 0;
+	border-radius: 0;
+	box-shadow: none;
+	z-index: 5;
+	border: 2px solid rgb(255, 255, 255);
+}
+
+#body {
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+#plant-form-container {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1000;
+	width: 90%;
+	max-width: 400px;
+	display: none; /* Hidden by default */
+}
+
+.active-button {
+	box-shadow: 0 0 0 3px #4caf50; /* Green outline using box-shadow for better circle support */
+	outline: none;
+}
+
+/* Modal Styles */
+.modal {
+	display: none; 
+	position: fixed; 
+	z-index: 2000; 
+	left: 0;
+	top: 0;
+	width: 100%; 
+	height: 100%; 
+	overflow: auto; 
+	background-color: rgba(0,0,0,0.4); 
+}
+.modal-content {
+	background-color: #fefefe;
+	margin: 10% auto; 
+	padding: 20px;
+	border: 1px solid #888;
+	width: 90%; 
+	max-width: 400px;
+	border-radius: 8px;
+	position: relative;
+}
+.close-modal {
+	color: #aaa;
+	float: left;
+	font-size: 28px;
+	font-weight: bold;
+	cursor: pointer;
+	position: absolute;
+	top: 5px;
+	left: 15px;
+}
+.close-modal:hover,
+.close-modal:focus {
+	color: black;
+	text-decoration: none;
+	cursor: pointer;
+}

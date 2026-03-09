@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>צמחים עירוניים</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+	<div id="top-toolbar">
+		<span id="user-info"></span>
+		<span id="site-title">צמחים עירוניים</span>
+		<div id="account-buttons">
+			<button id="login-btn">התחבר/התנתק</button>
+			<button id="my-edits-btn">העריכות שלי</button>
+			<!-- Add more account buttons as needed -->
+		</div>
+	</div>
+	<div id="side-toolbar">
+		<button id="zoom-btn" title="זום"><span style="font-size:22px;">🔎</span></button>
+		<button id="add-btn" title="הוספה"><span style="font-size:22px;">➕</span></button>
+		<button id="locate-btn" title="מיקום שלי"><span style="font-size:22px;">🧭</span></button>
+		<button id="filter-show-btn" title="סינון/הצגה"><span style="font-size:22px;">🗂️</span></button>
+		<button id="search-btn" title="חפש"><span style="font-size:22px;">🔎</span></button>
+		<button id="help-btn" title="עזרה"><span style="font-size:22px;">❓</span></button>
+		<div id="zoom-toolbar" style="display:none; position:absolute; left:60px; top:80px; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); padding:10px; z-index:20;">
+			<button id="zoom-in-btn" title="התקרבות"><span style="font-size:20px;">➕</span></button>
+			<button id="zoom-out-btn" title="התרחקות"><span style="font-size:20px;">➖</span></button>
+			<button id="close-zoom-toolbar-btn" title="סגור"><span style="font-size:20px;">❌</span></button>
+		</div>
+		<div id="mini-toolbar" style="display:none; position:absolute; left:60px; top:120px; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); padding:10px; z-index:20;">
+			<button id="add-spot-btn" title="הוסף נקודה"><span style="font-size:20px;">📍</span></button>
+			<button id="add-polygon-btn" title="הוסף פוליגון"><span style="font-size:20px;">🟦</span></button>
+			<button id="finish-polygon-btn" title="סיים פוליגון"><span style="font-size:20px;">✅</span></button>
+			<button id="close-mini-toolbar-btn" title="סגור"><span style="font-size:20px;">❌</span></button>
+		</div>
+		<div id="filter-toolbar" style="display:none; position:absolute; left:60px; top:220px; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); padding:10px; z-index:20;">
+			<button id="show-all-btn" title="הצג הכל"><span style="font-size:20px;">👁️</span></button>
+			<button id="hide-all-btn" title="הסתר הכל"><span style="font-size:20px;">🙈</span></button>
+			<button id="filter-by-btn" title="סנן לפי"><span style="font-size:20px;">🧮</span></button>
+			<button id="close-filter-toolbar-btn" title="סגור"><span style="font-size:20px;">❌</span></button>
+		</div>
+	</div>
+		<div id="map"></div>
+
+		<!-- Plant Submission Form -->
+		<div id="plant-form-container" style="max-width:400px;margin:24px auto;padding:16px;background:#f9f9f9;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+			<h2 style="margin-bottom:12px;">הוספת צמח חדש</h2>
+			<form id="plant-form">
+				<label for="plant-address">מיקום (אוטומטי):</label><br>
+				<input type="text" id="plant-address" name="plant-address" readonly style="width:100%; background-color: #e0e0e0; border: 1px solid #ccc; color: #555;"><br><br>
+
+				<label for="plant-name">שם הצמח:</label><br>
+				<input type="text" id="plant-name" name="plant-name" required style="width:100%"><br><br>
+
+				<label for="plant-photo">תמונה (אופציונלי):</label><br>
+				<input type="file" id="plant-photo" name="plant-photo" accept="image/*"><br><br>
+
+				<input type="hidden" id="plant-location" name="plant-location">
+
+				<label for="plant-use">שימוש עיקרי (אופציונלי):</label><br>
+				<input type="text" id="plant-use" name="plant-use" style="width:100%"><br><br>
+
+				<label for="plant-info">מידע כללי (אופציונלי):</label><br>
+				<textarea id="plant-info" name="plant-info" rows="3" style="width:100%"></textarea><br><br>
+
+				<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+					<button type="button" id="delete-form-btn" style="background-color: #f44336; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">מחק</button>
+					<button type="submit" style="background-color: #4caf50; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">שמור</button>
+				</div>
+			</form>
+		</div>
+
+		<!-- Login/Signup Modal -->
+		<div id="login-modal" class="modal">
+			<div class="modal-content">
+				<span class="close-modal" id="close-login-modal">&times;</span>
+				
+				<div id="login-ui">
+					<h2>התחברות</h2>
+					<form id="login-form">
+						<input type="email" id="login-email" placeholder="אימייל" required style="width:100%; margin-bottom:10px; padding: 8px; box-sizing: border-box;">
+						<input type="password" id="login-password" placeholder="סיסמה" required style="width:100%; margin-bottom:10px; padding: 8px; box-sizing: border-box;">
+						<button type="submit" style="width:100%; background:#4caf50; color:white; padding:10px; border:none; border-radius:4px; cursor:pointer;">התחבר</button>
+					</form>
+					<button id="google-login-btn" style="width:100%; background:#db4437; color:white; padding:10px; border:none; border-radius:4px; margin-top:10px; cursor:pointer;">התחבר עם Google</button>
+					<p style="text-align:center; margin-top:10px; cursor:pointer; color:blue;" id="show-signup">אין לך חשבון? הרשם</p>
+				</div>
+
+				<div id="signup-ui" style="display:none;">
+					<h2>הרשמה</h2>
+					<form id="signup-form">
+						<input type="text" id="signup-name" placeholder="שם תצוגה" required style="width:100%; margin-bottom:10px; padding: 8px; box-sizing: border-box;">
+						<input type="email" id="signup-email" placeholder="אימייל" required style="width:100%; margin-bottom:10px; padding: 8px; box-sizing: border-box;">
+						<input type="password" id="signup-password" placeholder="סיסמה" required style="width:100%; margin-bottom:10px; padding: 8px; box-sizing: border-box;">
+						<button type="submit" style="width:100%; background:#2196f3; color:white; padding:10px; border:none; border-radius:4px; cursor:pointer;">הרשם</button>
+					</form>
+					<p style="text-align:center; margin-top:10px; cursor:pointer; color:blue;" id="show-login">יש לך חשבון? התחבר</p>
+				</div>
+
+				<div id="user-profile-ui" style="display:none;">
+					<h2>פרופיל משתמש</h2>
+					<p>שלום, <span id="profile-name"></span></p>
+					<p id="profile-email-status"></p>
+					<button id="logout-btn" style="width:100%; background:#f44336; color:white; padding:10px; border:none; border-radius:4px; cursor:pointer;">התנתק</button>
+				</div>
+			</div>
+		</div>
+
+		<div id="help-box">
+			<h2>עזרה</h2>
+			<p>
+				ברוכים הבאים לאתר צמחים עירוניים!<br>
+				השתמשו בסרגל הצד כדי להתקרב ולהתרחק מהמפה, להוסיף נקודות או פוליגונים, לסנן תצוגה, למצוא את מיקומכם, ולחפש צמחים.<br>
+				לחצו על כפתור העזרה לקבלת הסבר נוסף.<br>
+				בעתיד תתווסף כאן עזרה מפורטת לכל פעולה.
+			</p>
+			<button id="close-help-btn" style="margin-top:16px;">סגור</button>
+		</div>
+	<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+	<!-- Firebase App (the core Firebase SDK) -->
+	<script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-app-compat.js"></script>
+	<!-- Firebase Analytics -->
+	<script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-analytics-compat.js"></script>
+	<!-- Firebase Auth -->
+	<script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-auth-compat.js"></script>
+	<!-- Firestore -->
+	<script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-firestore-compat.js"></script>
+	<!-- Storage -->
+	<script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-storage-compat.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
